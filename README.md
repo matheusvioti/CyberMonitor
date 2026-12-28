@@ -74,7 +74,6 @@ logging estruturado, autorização, score de risco, relatório entregável.
     logs/audit.log           # auditoria JSON lines
     reports/                 # relatorios gerados
     docs/ARQUITETURA.md      # diagrama e decisoes
-    docs/CASOS_DE_USO.md     # cenarios prontos
     docs/ADAPTACAO_WSL.md    # adaptacao para WSL
     README.md                # este arquivo
     README-old.md            # README tecnico original
@@ -118,7 +117,6 @@ logs/audit.log. Uso em redes de terceiros sem autorizacao escrita e crime
 ## Documentacao detalhada
 
 - docs/ARQUITETURA.md -- diagrama, fluxo, decisoes de design
-- docs/CASOS_DE_USO.md -- cenarios prontos com comando + saida
 - docs/ADAPTACAO_WSL.md -- adaptacao para WSL (9 modulos)
 - README-old.md -- README tecnico original (comandos individuais)
 
