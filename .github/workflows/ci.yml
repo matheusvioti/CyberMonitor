@@ -1,0 +1,66 @@
+name: CyberMonitor CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nmap net-tools tcpdump dnsutils curl whois
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Check syntax (py_compile)
+        run: |
+          python -m py_compile main.py
+          python -m py_compile wifi_audit.py
+          python -m py_compile modules/_common.py
+          python -m py_compile modules/monitor.py
+          python -m py_compile modules/reporter.py
+          python -m py_compile modules/risk_score.py
+          python -m py_compile modules/network_scanner.py
+          python -m py_compile modules/router_auditor.py
+          python -m py_compile modules/device_scanner.py
+          python -m py_compile modules/os_fingerprint.py
+          python -m py_compile modules/dns_monitor.py
+          python -m py_compile modules/network_inventory.py
+          python -m py_compile modules/arp_monitor.py
+          python -m py_compile modules/port_knock_monitor.py
+          python -m py_compile modules/rogue_dhcp_detector.py
+          python -m py_compile modules/security_analyzer.py
+          python -m py_compile modules/web_scanner.py
+          python -m py_compile modules/router_explore.py
+          python -m py_compile modules/checklist.py
+          python -m py_compile modules/alertas.py
+          python -m py_compile modules/inventory_diff.py
+
+      - name: Run monitor (pipeline completo)
+        run: |
+          python -m modules.monitor --autorizado "CI - GitHub Actions" --relatorio
+
+      - name: Run risk_score
+        run: |
+          python -m modules.risk_score --autorizado "CI - GitHub Actions"
+
+      - name: Verify reports were generated
+        run: |
+          ls -la reports/
+          test -n "$(ls reports/MONITOR-*.json 2>/dev/null | head -1)"
+          test -n "$(ls reports/AUDITORIA-COMPLETA-*.json 2>/dev/null | head -1)"
+

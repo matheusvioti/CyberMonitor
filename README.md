@@ -1,5 +1,7 @@
 # CyberMonitor
 
+![CI](https://github.com/matheusvioti/CyberMonitor/actions/workflows/ci.yml/badge.svg)
+
 Ferramenta de auditoria e monitoramento defensivo de redes, em Python.
 20 módulos cobrindo descoberta de dispositivos, fingerprint de SO,
 auditoria de roteador, detecção de anomalias (ARP, DNS, DHCP rogue),
